@@ -5,8 +5,8 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_PASSWORD: dbpassword123
-      
-    container_name: db
+    volumes: 
+      - ./database:/var/lib/postgresql
 
   backend:
     image: modaralgayal/backend
@@ -37,3 +37,9 @@ services:
     image: redis:latest
     restart: unless-stopped
     command: redis-server
+
+  nginx: 
+    image: nginx
+    ports: 
+      - 8000:80
+
