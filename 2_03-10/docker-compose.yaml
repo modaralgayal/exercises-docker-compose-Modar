@@ -14,7 +14,7 @@ services:
       - db
       - cache
     environment:
-      - REQUEST_ORIGIN=http://localhost:5001
+      - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=cache ## Took me a while but damn that's pretty easy. I also overcomplicated this
       - REDIS_PORT=6379
       - POSTGRES_HOST=db
@@ -28,7 +28,7 @@ services:
     image: modaralgayal/frontend
 
     environment:
-      - REACT_APP_BACKEND_URL=http://localhost:8080
+      - REACT_APP_BACKEND_URL=http://localhost:8000
     ports:
       - 5001:5001
     command: serve -s -l 5001 build
@@ -46,5 +46,6 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:rw
     depends_on:
       - backend
-      - frontend
+      - frontend # So the nginx.conf configuration was correct, but the frontend didn't have time to build before the
+                 # nginx proxy launched, causing it to not be found. This is fixed with depends_on. 
 
