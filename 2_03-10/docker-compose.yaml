@@ -24,7 +24,7 @@ services:
     command: ./server
 
   frontend:
-    image: modaralgayal/frontend
+    image: modaralgayal/frontend:2.10
 
     environment:
       - REACT_APP_BACKEND_URL=http://localhost:8000
