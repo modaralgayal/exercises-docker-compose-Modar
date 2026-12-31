@@ -1,0 +1,3 @@
+https://github.com/modaralgayal/Al-Shiryan/blob/main/docker-compose.yml
+
+This is a simple docker compose file that gets run by my tests, it creates a temporary database on which it can test functionality. This is useful because I am able to separate my testing environment from the production database completely. Since I also test deleting rows, I cannot risk running delete operations on a live database. For exmaple during the testing, the database is created as a postgres service, different tests run on it like row editing and deleting. Then deleted. 
